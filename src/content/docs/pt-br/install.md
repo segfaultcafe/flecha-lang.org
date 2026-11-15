@@ -1,13 +1,13 @@
 ---
 title: Instalar a Flecha
-description: Baixe a Flecha 0.3.2 e o flecha-lsp 0.1.0 ou compile o toolchain a partir do código-fonte.
+description: Baixe a Flecha 0.3.3 e o flecha-lsp 0.1.0 ou compile o toolchain a partir do código-fonte.
 ---
 
 Flecha é um software em estágio inicial. Use um arquivo de versão marcada
 para um toolchain reproduzível ou compile `master` quando quiser explicitamente
 comportamento de desenvolvimento ainda não lançado.
 
-[Baixe a Flecha v0.3.2 para Linux, Windows ou macOS](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2). A versão inclui checksums, o compilador, Longbow, runtime e biblioteca padrão, suporte ao Neovim e uma extensão para VS Code. Leia as [notas da versão 0.3.2 — em inglês](/docs/reference/release_0_3_2/) para conhecer o protocolo de análise e as correções.
+[Baixe a Flecha v0.3.3 para Linux, Windows ou macOS](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3). A versão inclui checksums, o compilador, Longbow, runtime e biblioteca padrão, suporte ao Neovim e uma extensão para VS Code. Leia as [notas da versão 0.3.3 — em inglês](/docs/reference/release_0_3_3/) para conhecer a correção de compatibilidade das versões de desenvolvimento.
 
 :::caution[Antes de começar]
 A linguagem, a CLI do compilador e a ABI podem mudar entre versões. Use uma versão marcada quando precisar de um toolchain reproduzível.
@@ -23,7 +23,7 @@ A linguagem, a CLI do compilador e a ABI podem mudar entre versões. Use uma ver
 
 A [matriz de toolchains](/docs/reference/toolchains/) permanece em inglês enquanto a referência técnica é traduzida.
 O arquivo para Windows usa MSYS2 UCRT64 com Clang e ABI MinGW. MSVC nativo não
-é compatível com a versão 0.3.2.
+é compatível com a versão 0.3.3.
 
 ## Compilar do código-fonte
 
@@ -56,12 +56,12 @@ O exemplo imprime `Flecha v0.3: 42`. Adicione o diretório `build` absoluto ao
 
 ## Suporte a editores
 
-A Flecha 0.3.2 contém o analisador usado para diagnósticos ao vivo. Instale
+A Flecha 0.3.3 contém o analisador usado para diagnósticos ao vivo. Instale
 também o
 [`flecha-lsp` v0.1.0](https://github.com/segfaultcafe/flecha-lsp/releases/tag/v0.1.0)
 e deixe `flecha-lsp` e `flecha` no `PATH` recebido pelo editor.
 
-A extensão `flecha-language-0.3.2.vsix` inicia o servidor no VS Code. O arquivo
+A extensão `flecha-language-0.3.3.vsix` inicia o servidor no VS Code. O arquivo
 do compilador também contém o plugin de runtime do Neovim; no Neovim 0.11, o
 cliente LSP nativo pode iniciar `flecha-lsp`. O servidor atual publica
 diagnósticos sintáticos e semânticos para buffers salvos ou ainda não salvos.

@@ -5,6 +5,18 @@ editUrl: https://github.com/segfaultcafe/flecha/edit/master/CHANGELOG.md
 ---
 ## Unreleased
 
+## 0.3.3 - 2026-11-15
+
+Flecha 0.3.3 fixes Longbow compatibility checks for Git-derived development
+toolchains. See the [0.3.3 release notes](/docs/reference/release_0_3_3/) for the
+versioning behavior and upgrade details.
+
+### Fixed
+
+- Longbow now evaluates Git-derived Flecha versions against their base release,
+  so builds such as `0.3.3-dev-g<commit>` satisfy compatible `0.3` toolchain
+  requirements while preserving normal SemVer prerelease rules for packages.
+
 ## 0.3.2 - 2026-11-09
 
 Flecha 0.3.2 introduces the compiler-side analyzer protocol used by language

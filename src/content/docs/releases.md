@@ -3,6 +3,20 @@ title: Releases
 description: Current Flecha releases and project status.
 ---
 
+## 0.3.3
+
+Released November 15, 2026. Flecha 0.3.3 fixes Longbow compatibility checks for
+Git-derived development toolchains. Untagged builds on the maintenance line now
+report `0.3.3-dev-g<commit>`, and Longbow evaluates that identity against the
+base `0.3.3` release when checking a package's Flecha requirement.
+
+The normalization is limited to the toolchain identity. Package prerelease
+versions continue to follow normal SemVer matching rules, and projects already
+compatible with the 0.3 toolchain line require no source or manifest changes.
+
+[Download Flecha v0.3.3 on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3)
+or read the [complete release and upgrade notes](/docs/reference/release_0_3_3/).
+
 ## 0.3.2
 
 Released November 9, 2026. Flecha 0.3.2 introduces the compiler-side analysis
@@ -115,8 +129,8 @@ Flecha has not reached a stable language or ABI. Read each release's notes and p
 
 ## Current development
 
-Flecha v0.3.2 is the latest tagged release. The `master` branch may contain
+Flecha v0.3.3 is the latest tagged release. The `master` branch may contain
 changes intended for a future release; use the tag when you need the documented
-0.3.2 toolchain.
+0.3.3 toolchain.
 
-Read the [v0.3.2 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2), the [complete release and upgrade notes](/docs/reference/release_0_3_2/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Read the [v0.3.3 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3), the [complete release and upgrade notes](/docs/reference/release_0_3_3/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

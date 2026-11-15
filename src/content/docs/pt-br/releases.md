@@ -3,6 +3,21 @@ title: Versões
 description: Versões atuais da Flecha e status do projeto.
 ---
 
+## 0.3.3
+
+Lançada em 15 de novembro de 2026. A Flecha 0.3.3 corrige as verificações de
+compatibilidade do Longbow para toolchains de desenvolvimento derivados do Git.
+Builds sem tag na linha de manutenção agora informam
+`0.3.3-dev-g<commit>`, e o Longbow avalia essa identidade com base na versão
+`0.3.3` ao verificar o requisito de Flecha de um pacote.
+
+A normalização se limita à identidade do toolchain. Versões de pré-lançamento
+dos pacotes continuam seguindo as regras normais do SemVer, e projetos já
+compatíveis com a linha 0.3 não exigem mudanças no código-fonte ou no manifesto.
+
+[Baixe a Flecha v0.3.3 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3)
+ou leia as [notas completas — em inglês](/docs/reference/release_0_3_3/).
+
 ## 0.3.2
 
 Lançada em 9 de novembro de 2026. A Flecha 0.3.2 introduz o serviço de análise
@@ -117,8 +132,8 @@ Flecha ainda não possui uma linguagem ou ABI estável. Leia as notas de cada ve
 
 ## Desenvolvimento atual
 
-Flecha v0.3.2 é a versão marcada mais recente. O branch `master` pode conter
+Flecha v0.3.3 é a versão marcada mais recente. O branch `master` pode conter
 mudanças destinadas a uma versão futura; use a tag quando precisar do contrato
-do toolchain 0.3.2.
+do toolchain 0.3.3.
 
-Consulte a [versão v0.3.2 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2), as [notas completas — em inglês](/docs/reference/release_0_3_2/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Consulte a [versão v0.3.3 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3), as [notas completas — em inglês](/docs/reference/release_0_3_3/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

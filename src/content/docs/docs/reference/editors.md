@@ -1,6 +1,6 @@
 ---
 title: "Editor and language-server installation"
-description: "Install Flecha 0.3.2, flecha-lsp 0.1.0, the Visual Studio Code extension, or the Neovim runtime plugin for live compiler diagnostics."
+description: "Install Flecha 0.3.3, flecha-lsp 0.1.0, the Visual Studio Code extension, or the Neovim runtime plugin for live compiler diagnostics."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/editors.md
 ---
 Flecha releases provide a ready-to-install Visual Studio Code extension and a
@@ -17,13 +17,13 @@ from ordinary function calls.
 ## Install the language server
 
 The server has two parts. [`flecha-lsp` v0.1.0](https://github.com/segfaultcafe/flecha-lsp/releases/tag/v0.1.0)
-speaks the standard Language Server Protocol to the editor. Flecha 0.3.2 runs
+speaks the standard Language Server Protocol to the editor. Flecha 0.3.3 runs
 the compiler-side analyzer through `flecha analyze --stdio`. Install both
 releases; Flecha 0.3.1 and earlier do not provide the required analyzer.
 
 Download the archive for your platform from the `flecha-lsp` release, verify it
 against that release's `SHA256SUMS`, extract it, and place its `bin` directory
-on the `PATH` inherited by the editor. Keep the Flecha 0.3.2 `bin` directory on
+on the `PATH` inherited by the editor. Keep the Flecha 0.3.3 `bin` directory on
 the same `PATH`:
 
 ```sh
@@ -42,7 +42,7 @@ diagnostics resolve the same package graph as a project build.
 ## Visual Studio Code
 
 Download `flecha-language-VERSION.vsix` and `SHA256SUMS` from the matching
-[Flecha GitHub Release](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2). Verify the
+[Flecha GitHub Release](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3). Verify the
 download against `SHA256SUMS`, then install it on Linux, macOS, or Windows:
 
 ```sh
