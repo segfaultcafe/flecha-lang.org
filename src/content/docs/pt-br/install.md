@@ -1,31 +1,112 @@
 ---
 title: Instalar a Flecha
-description: Baixe a Flecha 0.3.2 e o flecha-lsp 0.1.0 ou compile o toolchain a partir do código-fonte.
+description: Instale o toolchain completo da Flecha 0.4.0, incluindo compilador, Longbow, flecha-lsp, runtime, biblioteca padrão e integrações com editores.
 ---
 
-Flecha é um software em estágio inicial. Use um arquivo de versão marcada
-para um toolchain reproduzível ou compile `master` quando quiser explicitamente
-comportamento de desenvolvimento ainda não lançado.
+A Flecha 0.4.0 distribui o compilador, Longbow, `flecha-lsp`, runtime,
+biblioteca padrão, extensão do VS Code e plugin do Neovim como um só toolchain
+coordenado. Use a versão marcada, e não `master`, quando precisar de uma
+instalação reproduzível.
 
-[Baixe a Flecha v0.3.2 para Linux, Windows ou macOS](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2). A versão inclui checksums, o compilador, Longbow, runtime e biblioteca padrão, suporte ao Neovim e uma extensão para VS Code. Leia as [notas da versão 0.3.2 — em inglês](/docs/reference/release_0_3_2/) para conhecer o protocolo de análise e as correções.
+[Baixe a Flecha v0.4.0 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.0),
+leia as [notas de lançamento e atualização — em inglês](/docs/reference/release_0_4_0/)
+e consulte o [guia de distribuição — em inglês](/docs/reference/distribution/)
+para conhecer o estado dos canais e as formas de verificação.
 
-:::caution[Antes de começar]
-A linguagem, a CLI do compilador e a ABI podem mudar entre versões. Use uma versão marcada quando precisar de um toolchain reproduzível.
+:::caution[Toolchain em estágio inicial]
+A linguagem, a CLI do compilador e a ABI ainda podem mudar entre versões. Fixe
+uma versão marcada e regenere os locks do Longbow ao atualizar.
 :::
 
-## Requisitos
+## Instalar um pacote da versão
 
-- CMake 3.20 ou mais recente
-- Ninja ou outro gerador do CMake
-- Compilador C++23 compatível: Clang 17–23, GCC 13–16 ou Apple Clang 16–17
-- Bibliotecas e ferramentas de desenvolvimento do LLVM 17–23
-- Git
+Toda instalação contém `flecha`, `longbow` e `flecha-lsp`. Os arquivos são
+qualificados no Ubuntu 24.04 x86-64, Windows Server 2025 x86-64 com MSYS2
+UCRT64 e macOS 15 em Intel e Apple silicon.
 
-A [matriz de toolchains](/docs/reference/toolchains/) permanece em inglês enquanto a referência técnica é traduzida.
-O arquivo para Windows usa MSYS2 UCRT64 com Clang e ABI MinGW. MSVC nativo não
-é compatível com a versão 0.3.2.
+### Linux
+
+No Debian ou Ubuntu, baixe o pacote `.deb` e instale-o com:
+
+```sh
+sudo apt install ./flecha-0.4.0-linux-x86_64.deb
+```
+
+Nos demais sistemas Linux compatíveis, use o instalador alternativo que
+verifica checksums e cria links para as três ferramentas em `~/.local/bin`:
+
+```sh
+curl --proto '=https' --tlsv1.2 -fsSLO \
+  https://github.com/segfaultcafe/flecha/releases/download/v0.4.0/install.sh
+sh install.sh
+```
+
+### macOS
+
+O mesmo instalador escolhe o arquivo para Intel ou Apple silicon:
+
+```sh
+curl --proto '=https' --tlsv1.2 -fsSLO \
+  https://github.com/segfaultcafe/flecha/releases/download/v0.4.0/install.sh
+sh install.sh
+```
+
+A geração de executáveis nativos requer as ferramentas de linha de comando do
+Xcode e o SDK correspondente. A fórmula Homebrew será promovida a partir dos
+hashes finais depois que a versão no GitHub estiver concluída.
+
+### Windows
+
+Baixe e execute `flecha-0.4.0-windows-x86_64.exe` ou use o pacote portátil via
+PowerShell:
+
+```powershell
+Invoke-WebRequest `
+  https://github.com/segfaultcafe/flecha/releases/download/v0.4.0/install.ps1 `
+  -OutFile install.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Os executáveis e o instalador NSIS da v0.4.0 não têm assinatura Authenticode.
+O SmartScreen pode exibir um aviso de aplicativo desconhecido, e ambientes
+gerenciados podem bloqueá-los. Verifique o instalador antes de executá-lo:
+
+```sh
+gh attestation verify flecha-0.4.0-windows-x86_64.exe \
+  --repo segfaultcafe/flecha
+```
+
+MSVC nativo e a ABI `windows-msvc` não são compatíveis. O alvo Windows
+qualificado usa MSYS2 UCRT64, Clang e a ABI MinGW.
+
+## Canais de gerenciadores de pacotes
+
+Homebrew, WinGet, MSYS2 UCRT64, o repositório APT da Flecha e o pacote
+`flecha-bin` do AUR consomem exatamente os arquivos da versão no GitHub. As
+receitas só são promovidas depois que o workflow produz os checksums finais;
+consulte o [guia de distribuição — em inglês](/docs/reference/distribution/)
+antes de usar um comando de canal. Os instaladores shell e PowerShell acima
+continuam sendo a alternativa universal.
+
+## Verificar o toolchain instalado
+
+Abra um novo terminal e confira as ferramentas coordenadas:
+
+```sh
+flecha --version
+longbow --version
+command -v flecha-lsp
+```
+
+O compilador e o Longbow devem informar `0.4.0`. O comando final localiza o
+`flecha-lsp`, instalado ao lado do compilador e exercitado por seu protocolo
+stdio durante a qualificação da versão.
 
 ## Compilar do código-fonte
+
+A compilação exige CMake 3.20 ou mais recente, um compilador C++23 compatível,
+bibliotecas de desenvolvimento do LLVM 17–23, Ninja ou outro gerador CMake e
+Git. Consulte a [matriz de toolchains — em inglês](/docs/reference/toolchains/).
 
 ```sh
 git clone https://github.com/segfaultcafe/flecha.git
@@ -33,40 +114,26 @@ cd flecha
 make build
 ```
 
-O compilador será criado em `build/flecha`, e a ferramenta de projetos e
-pacotes em `build/longbow`. Mantenha os dois binários da mesma compilação.
-
-```sh
-cmake -S . -B build -G Ninja -DBUILD_TESTING=OFF
-cmake --build build --parallel
-```
-
-## Verificar a instalação
+A compilação grava `flecha`, `longbow` e `flecha-lsp` em `build/`. Mantenha os
+três executáveis da mesma compilação.
 
 ```sh
 build/flecha --version
+build/longbow --version
 build/flecha check examples/hello.fl
 build/flecha build examples/hello.fl -o build/hello
 ./build/hello
 ```
 
-O exemplo imprime `Flecha v0.3: 42`. Adicione o diretório `build` absoluto ao
-`PATH` para seguir os tutoriais e confirme que `flecha --version` e
-`longbow --version` mostram a mesma versão.
-
 ## Suporte a editores
 
-A Flecha 0.3.2 contém o analisador usado para diagnósticos ao vivo. Instale
-também o
-[`flecha-lsp` v0.1.0](https://github.com/segfaultcafe/flecha-lsp/releases/tag/v0.1.0)
-e deixe `flecha-lsp` e `flecha` no `PATH` recebido pelo editor.
+Instale `flecha-language-0.4.0.vsix` no VS Code ou copie o plugin do Neovim
+incluído no pacote. Ambos iniciam o `flecha-lsp` correspondente e oferecem
+diagnósticos, hover, definição, referências, completion, rename e tokens
+semânticos. A extensão localiza compilador e servidor como um par, inclusive
+depois que o pacote é movido.
 
-A extensão `flecha-language-0.3.2.vsix` inicia o servidor no VS Code. O arquivo
-do compilador também contém o plugin de runtime do Neovim; no Neovim 0.11, o
-cliente LSP nativo pode iniciar `flecha-lsp`. O servidor atual publica
-diagnósticos sintáticos e semânticos para buffers salvos ou ainda não salvos.
-Completion, hover, navegação, rename e formatação ainda não foram implementados.
-
-Consulte o [guia de editores e do language server — em inglês](/docs/reference/editors/)
-para verificar os arquivos e configurar o editor. Depois, continue em
-[Aprender Flecha](/pt-br/learn/).
+Consulte o [guia de editores — em inglês](/docs/reference/editors/) para
+verificação do VSIX, caminhos do Neovim, overrides, tracing e descoberta de
+projetos. Depois, continue em [Aprender Flecha](/pt-br/learn/) ou veja
+[o que mudou na 0.4.0](/pt-br/releases/).

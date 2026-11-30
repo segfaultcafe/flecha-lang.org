@@ -1,9 +1,8 @@
 ---
 title: "Flecha 0.3.2 analyzer and correctness release"
-description: "Flecha 0.3.2 adds the compiler-side analysis service used by language servers and fixes correctness and performance defects found during editor integration."
+description: "Flecha 0.3.2 adds the compiler-side analysis service used by Flecha language servers and fixes several correctness and performance defects discovered while…"
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/release_0_3_2.md
 ---
-
 Flecha 0.3.2 adds the compiler-side analysis service used by Flecha language
 servers and fixes several correctness and performance defects discovered while
 integrating live editor diagnostics.

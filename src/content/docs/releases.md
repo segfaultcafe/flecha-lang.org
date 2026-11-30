@@ -3,6 +3,60 @@ title: Releases
 description: Current Flecha releases and project status.
 ---
 
+## 0.4.0
+
+Released November 29, 2026. Flecha 0.4.0 is the behavior, async-foundation,
+language-server, and native-distribution release. The compiler, Longbow,
+runtime, standard library, `flecha-lsp`, and editor clients remain one
+coordinated toolchain.
+
+Language and runtime changes include signature-only interfaces with
+composition, ownership-aware dynamic dispatch, default and protected methods,
+and variadic calls; typed behaviors with compile-time field reflection,
+requirements, type queries, generic constraints, validation, and rollback; and
+scoped single-threaded async execution with `async main`, checked task creation
+and joining, cancellation, cleanup, and generated-frame borrow validation.
+Managed owning slices gain checked borrowed mutation and type patterns. Empty
+`once func` values are supported with structured call-site crashes, fixed-array
+lengths accept visible integer constants, selected imports accept aliases, and
+`try ... peek` branches may return from their enclosing function.
+
+Tooling changes include the bundled `flecha-lsp` with diagnostics, hover,
+definition, references, completion, rename, and semantic tokens. VS Code and
+Neovim discover the server and compiler as a matching pair. Logical test
+modules gain one-way access to their production module's private members;
+Longbow compiles each logical test module once and streams completed results.
+The changed-subsystem runner and focused standard-library targets shorten local
+development without replacing the full release gate.
+
+The standard library adds strict padded and unpadded Base64url, RFC 3986 percent
+encoding, signed ZigZag varints, UTF-8 boundary and reverse decoding, IPv4 tails
+in IPv6 parsing, ASCII digit conversion, bounded whole-stream and buffered
+record reads, civil UTC values, and strict RFC 3339 conversion. Reserved arrays
+and bulk initialization gain a checked fast path. Recursive owning-value
+cleanup, borrow-origin tracking, interface results, source-level diagnostics,
+and implicit-build semantic tokens receive correctness fixes.
+
+JSON derivation moves out of the compiler into ordinary library behaviors;
+users must replace `T::fromJson(source)` with `json::from<T>(source)`. Release
+assets now include a Linux `.deb`, an unsigned Windows NSIS installer, portable
+archives, fallback shell and PowerShell installers, a verified VSIX, generated
+metadata for Homebrew, WinGet, MSYS2, AUR, and APT, SHA-256 checksums, and GitHub
+build-provenance attestations.
+
+[Download Flecha v0.4.0 on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.0),
+read the [complete release and upgrade notes](/docs/reference/release_0_4_0/),
+or follow the [distribution guide](/docs/reference/distribution/).
+
+## 0.3.3
+
+Released November 15, 2026. Flecha 0.3.3 makes Longbow evaluate Git-derived
+development versions against their base release, so builds such as
+`0.3.3-dev-g<commit>` satisfy compatible `0.3` toolchain requirements while
+normal SemVer prerelease rules remain intact.
+
+[View release v0.3.3 on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3).
+
 ## 0.3.2
 
 Released November 9, 2026. Flecha 0.3.2 introduces the compiler-side analysis
@@ -115,8 +169,8 @@ Flecha has not reached a stable language or ABI. Read each release's notes and p
 
 ## Current development
 
-Flecha v0.3.2 is the latest tagged release. The `master` branch may contain
+Flecha v0.4.0 is the latest tagged release. The `master` branch may contain
 changes intended for a future release; use the tag when you need the documented
-0.3.2 toolchain.
+0.4.0 toolchain.
 
-Read the [v0.3.2 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2), the [complete release and upgrade notes](/docs/reference/release_0_3_2/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Read the [v0.4.0 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.0), the [complete release and upgrade notes](/docs/reference/release_0_4_0/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

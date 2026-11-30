@@ -1,9 +1,9 @@
 ---
 title: "Child processes"
-description: "The exact v0.3 declarations and focused examples are indexed in the standard-library reference."
+description: "The current v0.4 declarations and focused examples are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/process.md
 ---
-The exact v0.3 declarations and focused examples are indexed in the
+The current v0.4 declarations and focused examples are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-process-command).
 
 `std::process::command` owns command construction, child handles, pipe

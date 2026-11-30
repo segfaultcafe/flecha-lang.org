@@ -3,7 +3,7 @@ title: '1. Olá, Arqueiro!'
 description: Instale o toolchain v0.3.0, crie um projeto Longbow e compile e execute seu primeiro programa Flecha.
 ---
 
-**Pré-requisito:** [instale Flecha v0.3.0](/pt-br/install/) e confirme que
+**Pré-requisito:** instale o [toolchain v0.3.0 congelado do currículo](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.0) e confirme que
 `flecha --version` e `longbow --version` mostram `0.3.0`.
 
 Crie um projeto:

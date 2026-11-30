@@ -11,6 +11,10 @@ ordinary user-defined Flecha functions, and they do not replace the C++
 implementation rules in
 [`CODE_STYLE.md`](https://github.com/segfaultcafe/flecha/blob/master/CODE_STYLE.md).
 
+Broader architectural guidance for interfaces, modules, function placement,
+naming, and visibility lives in the
+[Idiomatic Flecha Guideline series](IFG/IFG_2026_0000.txt).
+
 For Flecha source formatting in `std/`, also follow the
 [standard-library development guidelines](/docs/reference/std_development/).
 

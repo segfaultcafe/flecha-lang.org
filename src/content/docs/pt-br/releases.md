@@ -3,6 +3,62 @@ title: Versões
 description: Versões atuais da Flecha e status do projeto.
 ---
 
+## 0.4.0
+
+Lançada em 29 de novembro de 2026. A Flecha 0.4.0 é a versão de behaviors,
+base async, language server e distribuição nativa. Compilador, Longbow,
+runtime, biblioteca padrão, `flecha-lsp` e clientes de editor formam um só
+toolchain coordenado.
+
+A linguagem e o runtime recebem interfaces somente de assinaturas com
+composição, despacho dinâmico que respeita ownership, métodos default e
+protected e chamadas variádicas; behaviors tipados com reflexão de campos em
+tempo de compilação, requisitos, consultas de tipos, restrições genéricas,
+validação e rollback; e execução async single-threaded com escopo, `async
+main`, criação e espera verificadas, cancelamento, limpeza e validação de
+borrows nos frames gerados. Slices proprietários ganham mutação emprestada
+verificada e padrões de tipo. Valores `once func` vazios são permitidos com
+crash estruturado na chamada; comprimentos de arrays fixos aceitam constantes
+inteiras visíveis; imports selecionados aceitam aliases; e blocos `try ...
+peek` podem retornar da função externa.
+
+O `flecha-lsp` incluído oferece diagnósticos, hover, definição, referências,
+completion, rename e tokens semânticos. VS Code e Neovim localizam servidor e
+compilador como um par. Módulos lógicos de teste ganham acesso unidirecional a
+membros privados do módulo de produção; Longbow compila cada módulo de teste
+uma vez e transmite resultados concluídos. O runner por subsistema alterado e
+os alvos focados da biblioteca padrão agilizam o desenvolvimento local sem
+substituir a qualificação completa.
+
+A biblioteca padrão adiciona Base64url estrito com e sem padding, percent
+encoding RFC 3986, varints ZigZag com sinal, inspeção de limites e decodificação
+reversa UTF-8, caudas IPv4 em IPv6, conversão de dígitos ASCII, leituras
+limitadas de streams e registros com buffer, valores UTC civis e conversão
+RFC 3339 estrita. Arrays reservados e inicialização em lote ganham um caminho
+rápido verificado. A versão também corrige limpeza de proprietários recursivos,
+origem de borrows, resultados via interfaces, diagnósticos com nomes do código
+e tokens semânticos do receptor implícito de `build`.
+
+A derivação JSON deixa o compilador e passa a ser implementada por behaviors
+comuns da biblioteca; `T::fromJson(source)` deve ser migrado para
+`json::from<T>(source)`. A distribuição inclui `.deb` para Linux, instalador
+NSIS sem assinatura para Windows, arquivos portáteis, instaladores shell e
+PowerShell, VSIX verificado, metadados para Homebrew, WinGet, MSYS2, AUR e APT,
+checksums SHA-256 e atestações de proveniência de build do GitHub.
+
+[Baixe a Flecha v0.4.0 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.0),
+leia as [notas completas — em inglês](/docs/reference/release_0_4_0/) ou consulte
+o [guia de distribuição — em inglês](/docs/reference/distribution/).
+
+## 0.3.3
+
+Lançada em 15 de novembro de 2026. A Flecha 0.3.3 faz o Longbow avaliar versões
+de desenvolvimento derivadas do Git pela versão-base. Assim, builds como
+`0.3.3-dev-g<commit>` atendem requisitos compatíveis com `0.3`, sem alterar as
+regras normais de prerelease do SemVer.
+
+[Ver v0.3.3 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.3).
+
 ## 0.3.2
 
 Lançada em 9 de novembro de 2026. A Flecha 0.3.2 introduz o serviço de análise
@@ -117,8 +173,8 @@ Flecha ainda não possui uma linguagem ou ABI estável. Leia as notas de cada ve
 
 ## Desenvolvimento atual
 
-Flecha v0.3.2 é a versão marcada mais recente. O branch `master` pode conter
+Flecha v0.4.0 é a versão marcada mais recente. O branch `master` pode conter
 mudanças destinadas a uma versão futura; use a tag quando precisar do contrato
-do toolchain 0.3.2.
+do toolchain 0.4.0.
 
-Consulte a [versão v0.3.2 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2), as [notas completas — em inglês](/docs/reference/release_0_3_2/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Consulte a [versão v0.4.0 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.0), as [notas completas — em inglês](/docs/reference/release_0_4_0/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

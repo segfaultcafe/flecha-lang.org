@@ -1,9 +1,9 @@
 ---
 title: "Formatting and console output"
-description: "The exact v0.3 declarations and focused tests are indexed in the standard-library reference."
+description: "The current v0.4 declarations and focused tests are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/formatting.md
 ---
-The exact v0.3 declarations and focused tests are indexed in the
+The current v0.4 declarations and focused tests are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-fmt).
 
 Import `lib::std::fmt` for the standard formatting facade:
