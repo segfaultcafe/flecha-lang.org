@@ -150,8 +150,9 @@ evaluation rules.
 `[]T` and `[]const T` borrow array storage or another slice. The checker tracks
 slice handles using the same origins, moves, reborrow parents, last uses, and
 scope constraints as references. Slice range sources receive shared reborrows.
-`FLECHA-S0037` reports statically invalid slice bounds; dynamic bounds trap in
-native code. See [checked_slices.md](/docs/reference/checked_slices/).
+`FLECHA-S0037` reports statically invalid slice bounds; dynamic bounds enter the
+structured runtime crash reporter in native code. See
+[checked_slices.md](/docs/reference/checked_slices/).
 
 ### Single-use callables
 
@@ -162,6 +163,17 @@ so definite assignment reports a second invocation or later use with
 `FLECHA-S0027`. Inside a once anonymous function, an `own` capture may be moved,
 returned through an owning contract, passed to an owning parameter, or freed;
 the same operations remain invalid in reusable closures.
+
+The literal `none` is assignable to a `once func` destination and initializes
+an empty, live callable value. `== none` and `!= none` inspect that state without
+consuming it; comparing two callable values remains invalid. Calling an empty
+once callable is valid statically and enters the structured runtime crash path
+at the call site before evaluating arguments. Ordinary reusable callable types
+do not accept `none`. Assignment of a compatible callable after `none`, or
+after a previous consuming call, reinitializes the destination under the usual
+definite-assignment rules. An empty once callable is trivially zeroable, so a
+typed local may omit its initializer and recursively zeroable aggregates may
+default once-callable fields to empty.
 
 ### Deferred calls
 

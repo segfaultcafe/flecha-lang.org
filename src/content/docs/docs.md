@@ -1,14 +1,15 @@
 ---
 title: Documentation
-description: Current Flecha v0.3 language, standard-library, package, compiler, and tooling documentation.
+description: Current Flecha v0.4 language, standard-library, package, compiler, language-server, and tooling documentation.
 ---
 
 Flecha's documentation is synced from the compiler repository so the guides here track the implementation while this website remains independently deployable.
 
 :::note[Version boundary]
-The tutorials target the tagged v0.3.0 toolchain. Synced reference pages also
-show current `master` development, so use the release notes and a tagged
-toolchain when you need the frozen v0.3.0 contract.
+The reference pages are synced from the exact v0.4.0 release commit. The
+existing tutorial fixtures remain a separately qualified v0.3.0 curriculum
+baseline until their manifests, locks, commands, and recorded output are
+requalified together; those pages say so explicitly.
 :::
 
 ## Start here
@@ -19,7 +20,16 @@ toolchain when you need the frozen v0.3.0 contract.
 - [Modules](/docs/reference/modules/)
 - [Longbow](/docs/reference/longbow/)
 - [Package ecosystem](/docs/reference/package_ecosystem/)
-- [Complete v0.3 standard-library API inventory](/docs/reference/standard_library/)
+- [Complete v0.4 standard-library API inventory](/docs/reference/standard_library/)
+
+## New in 0.4
+
+- [0.4.0 release and upgrade notes](/docs/reference/release_0_4_0/)
+- [Signature-only interfaces](/docs/reference/interfaces-v0-4/) and [typed behaviors](/docs/reference/behaviors-v0-4/)
+- [Scoped single-threaded async design](/docs/reference/async-design/)
+- [Namespace attachments](/docs/reference/namespace-attachments/)
+- [JSON behavior migration](/docs/reference/json-library-migration/)
+- [Compiler, Longbow, language-server, editor, and package distribution](/docs/reference/distribution/)
 
 ## Learning tracks
 
@@ -39,6 +49,8 @@ toolchain when you need the frozen v0.3.0 contract.
 - [Generics and callable signatures](/docs/reference/generics/), [callable examples](/examples/callables/), and [extern declarations](/docs/reference/extern/)
 - [Module, quiver, and private-module visibility](/docs/reference/modules/)
 - [Logical modules across multiple source files](/docs/reference/module_composition/)
+- [Attached logical namespaces](/docs/reference/namespace-attachments/)
+- [Interfaces](/docs/reference/interfaces-v0-4/), [behaviors](/docs/reference/behaviors-v0-4/), and [async execution](/docs/reference/async-design/)
 
 ## Memory and ownership
 
@@ -55,13 +67,15 @@ toolchain when you need the frozen v0.3.0 contract.
 - [Encoding](/docs/reference/encoding/), [hashing](/docs/reference/hashing/), [cryptography](/docs/reference/cryptography/), and [randomness](/docs/reference/random/)
 - [Math](/docs/reference/math/), [time](/docs/reference/time/), [memory helpers](/docs/reference/memory/), and [testing](/docs/reference/testing/)
 - [Every exported module and top-level declaration](/docs/reference/standard_library/)
+- [Focused standard-library development](/docs/reference/std_development/) and the [changed-subsystem test runner](/docs/reference/test_runner/)
 
 ## Compiler internals
 
 Implementation references cover [semantic analysis](/docs/reference/semantic_analysis/), [typed lowering IR](/docs/reference/typed_lowering_ir/), [LLVM code generation](/docs/reference/llvm_codegen/), [native code generation](/docs/reference/native_codegen/), and the [runtime ABI](/docs/reference/runtime_abi/).
 
-## Current milestone and history
+## Current release and history
 
+- [Flecha v0.4.0 release and upgrade notes](/docs/reference/release_0_4_0/)
 - [Flecha v0.3 release contract](/docs/reference/release_0_3/)
 - [Changelog and current development](/docs/reference/changelog/)
 - [Tagged releases](/releases/)

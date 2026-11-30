@@ -6,9 +6,10 @@ description: Documentação da linguagem, compilador, ferramentas, implementaç�
 A documentação da Flecha é sincronizada do repositório do compilador. A jornada principal está disponível em português do Brasil; a referência técnica completa permanece em inglês durante a tradução gradual.
 
 :::note[Limite de versão]
-Os tutoriais usam o toolchain v0.3.0 marcado. A referência sincronizada também
-mostra o desenvolvimento atual de `master`; use as notas de versão e o
-toolchain marcado quando precisar do contrato v0.3.0 congelado.
+A referência foi sincronizada do commit exato da v0.4.0. As fixtures dos
+tutoriais continuam sendo uma linha de base v0.3.0 qualificada separadamente
+até que manifests, locks, comandos e saídas sejam requalificados em conjunto;
+essas páginas identificam esse limite explicitamente.
 :::
 
 ## Comece aqui
@@ -19,7 +20,16 @@ toolchain marcado quando precisar do contrato v0.3.0 congelado.
 - [Módulos — inglês](/docs/reference/modules/)
 - [Longbow — inglês](/docs/reference/longbow/)
 - [Ecossistema de pacotes — inglês](/docs/reference/package_ecosystem/)
-- [API completa da biblioteca padrão v0.3 — inglês](/docs/reference/standard_library/)
+- [API completa da biblioteca padrão v0.4 — inglês](/docs/reference/standard_library/)
+
+## Novidades da 0.4
+
+- [Notas de lançamento e atualização da 0.4.0 — inglês](/docs/reference/release_0_4_0/)
+- [Interfaces somente de assinaturas — inglês](/docs/reference/interfaces-v0-4/) e [behaviors tipados — inglês](/docs/reference/behaviors-v0-4/)
+- [Projeto async single-threaded com escopo — inglês](/docs/reference/async-design/)
+- [Namespaces anexados — inglês](/docs/reference/namespace-attachments/)
+- [Migração de JSON para behaviors — inglês](/docs/reference/json-library-migration/)
+- [Distribuição do compilador, Longbow, LSP, editores e pacotes — inglês](/docs/reference/distribution/)
 
 ## Trilhas de aprendizado
 
@@ -30,8 +40,9 @@ toolchain marcado quando precisar do contrato v0.3.0 congelado.
 - [Trilha Avançado](/pt-br/tutorials/advanced/contracts-and-builds/)
 - [Trilha Unsafe](/pt-br/tutorials/unsafe/boundary/)
 
-## Marco atual e histórico
+## Versão atual e histórico
 
+- [Notas da Flecha v0.4.0 — inglês](/docs/reference/release_0_4_0/)
 - [Contrato de lançamento v0.3 — inglês](/docs/reference/release_0_3/)
 - [Changelog e desenvolvimento atual — inglês](/docs/reference/changelog/)
 - [Versões publicadas](/pt-br/releases/)

@@ -1,9 +1,9 @@
 ---
 title: "Math"
-description: "The exact v0.3 declarations and focused tests are indexed in the standard-library reference."
+description: "The current v0.4 declarations and focused tests are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/math.md
 ---
-The exact v0.3 declarations and focused tests are indexed in the
+The current v0.4 declarations and focused tests are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-math-math).
 
 The foundational numeric and integer modules are imported separately:

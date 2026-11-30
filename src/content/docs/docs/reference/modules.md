@@ -1,8 +1,13 @@
 ---
 title: "Modules and imports"
-description: "Beginning with Flecha 0.2.1, a module is a logical scope assembled from source units, not a single file. Every .fl file declares the logical module it…"
+description: "Flecha modules are logical scopes assembled from source units, with selected imports, aliases, namespace attachments, and explicit visibility boundaries."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/modules.md
 ---
+Flecha 0.4 extends this model with [namespace attachment](/docs/reference/namespace-attachments/),
+allowing source units in physical submodule folders to contribute to logical
+modules in a strict ancestor namespace. The attached namespace participates in
+module identity, visibility, imports, and logical test pairing.
+
 Beginning with Flecha 0.2.1, a module is a logical scope assembled from source
 units, not a single file. Every `.fl` file declares the logical module it
 contributes to, and the filename does not determine module identity.
@@ -88,13 +93,14 @@ Directory imports select declared logical module names:
 ```flecha
 @imports
     :: root::ui::*
-    :: lib::std::containers::{array, algorithms};
+    :: lib::std::containers::{array as raw_array, algorithms};
 ```
 
 `*` discovers every logical module declared directly in the directory and does
-not recurse. Braces select module names, not declarations or filenames. A
-logical module appears once even when several files contribute to it, and a
-repeated import of the same canonical module is deduplicated.
+not recurse. Braces select module names, not declarations or filenames, and
+each selected name may use `as` to define its local namespace. A logical module
+appears once even when several files contribute to it, and a repeated import of
+the same canonical module is deduplicated.
 
 ## Overlapping same-named imports
 
@@ -180,9 +186,10 @@ Longbow discovers and runs every source file declaring a `_test` module so a
 project-wide run still executes the complete suite. Imports remain source-local
 in test modules too.
 
-The paired test module can access module-private top-level declarations in its
-production module. That privilege does not expose private structure or enum
-members and does not re-export production declarations.
+The paired test module can access module-private top-level declarations and
+private structure or enum members in its production module. The privilege is
+one-way and does not re-export production declarations: test modules cannot be
+imported by runtime modules or export proxy declarations.
 
 ## Compilation and identity
 
@@ -212,3 +219,5 @@ FFI linkage contracts remain outside this implementation.
 See [Logical module composition](/docs/reference/module_composition/) for the precise 0.2.1
 contract, [Longbow](/docs/reference/longbow/) for project workflows, and
 [the module example](https://github.com/segfaultcafe/flecha/blob/master/examples/modules/src/main.fl) for a runnable project.
+Library architecture conventions built on this model are collected in the
+[module-organization IFG](IFG/IFG_2026_0003.txt).

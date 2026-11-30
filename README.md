@@ -16,7 +16,7 @@ FLECHA_SOURCE_DIR=../flecha npm run sync:content
 npm run dev
 ```
 
-The generated reference and example pages are committed so the website can deploy independently. Run `npm run sync:content` after the compiler documentation changes.
+The generated reference and example pages are committed so the website can deploy independently. Run `npm run sync:content` after the compiler documentation changes. The current reference is synced from the exact Flecha 0.4.0 release commit; the curriculum remains a separately frozen and qualified v0.3.0 baseline until its manifests, locks, sources, and recorded outputs are migrated together.
 
 The main Beginner → Basic → Intermediate → Advanced → Unsafe learning path is
 defined once in [`src/data/curriculum.mjs`](src/data/curriculum.mjs). The
@@ -40,7 +40,7 @@ npm run check:links
 npx --no-install wrangler deploy --dry-run
 ```
 
-`check:curriculum` validates the original marked examples, 15 concrete
+`check:curriculum` validates the frozen v0.3.0 original marked examples, 15 concrete
 main-track practice checkpoints, and all seven ARROWFALL snapshots. With
 `--toolchain`, it executes their documented Flecha/Longbow 0.3.0 checks,
 builds, tests, and runs; compares exact output and exit status; and runs

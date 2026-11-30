@@ -1,48 +1,29 @@
 ---
-title: "Editor and language-server installation"
-description: "Install Flecha 0.3.2, flecha-lsp 0.1.0, the Visual Studio Code extension, or the Neovim runtime plugin for live compiler diagnostics."
+title: "Editor installation"
+description: "Flecha releases provide a ready-to-install Visual Studio Code extension and a Neovim runtime plugin. Both provide syntax highlighting, filetype detection…"
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/editors.md
 ---
 Flecha releases provide a ready-to-install Visual Studio Code extension and a
 Neovim runtime plugin. Both provide syntax highlighting, filetype detection,
-comments, brackets, and indentation support. The separate `flecha-lsp` process
-connects editors to the compiler for live syntax and semantic diagnostics,
-including diagnostics for unsaved buffers.
+comments, brackets, indentation support, and automatic `flecha-lsp` startup
+for live compiler diagnostics and semantic language features.
 
 Both editors render the `!` in a crashable declaration or call, such as
 `load!()`, in orange. Logical negation such as `!ready` keeps the ordinary
 operator style. The terminal `crash(...)` builtin is blue to distinguish it
 from ordinary function calls.
 
-## Install the language server
-
-The server has two parts. [`flecha-lsp` v0.1.0](https://github.com/segfaultcafe/flecha-lsp/releases/tag/v0.1.0)
-speaks the standard Language Server Protocol to the editor. Flecha 0.3.2 runs
-the compiler-side analyzer through `flecha analyze --stdio`. Install both
-releases; Flecha 0.3.1 and earlier do not provide the required analyzer.
-
-Download the archive for your platform from the `flecha-lsp` release, verify it
-against that release's `SHA256SUMS`, extract it, and place its `bin` directory
-on the `PATH` inherited by the editor. Keep the Flecha 0.3.2 `bin` directory on
-the same `PATH`:
-
-```sh
-flecha --version
-command -v flecha-lsp
-```
-
-`flecha analyze --stdio` and `flecha-lsp` are protocol processes. When started
-by hand, they wait for framed input instead of showing an interactive prompt.
-Use Ctrl-C to stop a manual probe.
-
-The server reads `target/package-graph.json` when the editor opens a Longbow
-project. Run `longbow build` once after adding or changing dependencies so
-diagnostics resolve the same package graph as a project build.
+Both editors highlight the `async` modifier, `shoot` keyword, postfix
+`.await`, and `>>-` operator. Bare `await` remains an ordinary identifier.
+Shared async fixtures cover these forms, shift/minus expressions, existing
+`spawn()` names, comments, and strings. Flecha 0.4 executes the scoped,
+single-threaded subset documented in the [async design](/docs/reference/async-design/);
+highlighting may also cover reserved forms outside that public boundary.
 
 ## Visual Studio Code
 
 Download `flecha-language-VERSION.vsix` and `SHA256SUMS` from the matching
-[Flecha GitHub Release](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.2). Verify the
+[Flecha GitHub Release](https://github.com/segfaultcafe/flecha/releases). Verify the
 download against `SHA256SUMS`, then install it on Linux, macOS, or Windows:
 
 ```sh
@@ -70,18 +51,30 @@ code --uninstall-extension flecha.flecha-language
 When `code` is not on `PATH`, open the Extensions view, choose **Views and More
 Actions**, select **Install from VSIX**, and select the downloaded file.
 
-The extension starts `flecha-lsp` from `PATH` and asks it to use `flecha` as
-the compiler. To use executables outside `PATH`, set their absolute paths:
+The language-server client automatically uses `flecha-lsp` and `flecha` from a
+matching compiler bundle when the extension is loaded from
+`share/flecha/editors/vscode`. The lookup is relative to that directory, so the
+bundle can be moved after extraction. A separately installed VSIX resolves
+`flecha` on `PATH` and selects the sibling `flecha-lsp` from the same directory,
+so an obsolete standalone server cannot shadow the matching compiler. Custom
+development builds can be selected in user settings:
 
 ```json
 {
-  "flecha.server.path": "/absolute/path/to/flecha-lsp",
-  "flecha.compiler.path": "/absolute/path/to/flecha"
+  "flecha.server.path": "/path/to/flecha-lsp",
+  "flecha.compiler.path": "/path/to/flecha"
 }
 ```
 
-Run **Flecha: Restart Language Server** after replacing either executable. Set
-`flecha.trace.server` to `messages` or `verbose` to inspect the LSP exchange.
+Run **Flecha: Restart Language Server** after changing or rebuilding either
+executable. Set `flecha.trace.server` to `messages` or `verbose` when debugging
+the LSP connection.
+
+The server uses full-document synchronization and provides compiler
+diagnostics, hover information, go to definition, references, completion,
+rename, and semantic tokens. Semantic queries operate over the entry module and
+the modules it imports; workspace-wide indexing and incremental analysis are
+not yet implemented.
 
 ### Package a checkout
 
@@ -91,12 +84,14 @@ Install Node.js 22 or newer, then run this from the repository root:
 make package-vscode
 ```
 
-This uses `npm ci` and the checked-in lockfile to package the extension with the
-pinned official `@vscode/vsce` release. It writes
+This uses `npm ci` and the checked-in lockfile, tests relocatable bundle and
+`PATH` discovery, and packages the extension with the pinned official
+`@vscode/vsce` release. It writes
 `editors/vscode/flecha-language-VERSION.vsix` and verifies the archive's
 identity, version, installation manifest, grammar, and development-file
-exclusions. CI performs the same steps, and the release workflow checks that
-the extension version matches the release tag before publishing it.
+exclusions, including the bundled language-client entry point. CI performs the
+same steps, and the release workflow checks that the extension version matches
+the release tag before publishing it.
 
 ## Neovim
 
@@ -125,6 +120,36 @@ Neovim configuration:
 filetype plugin indent on
 ```
 
+On Neovim 0.8 or newer, the plugin automatically starts `flecha-lsp` and
+enables diagnostics, hover, definition, references, completion, and rename.
+Semantic-token highlighting requires Neovim 0.9 or newer. When the plugin is
+copied into Neovim's package directory, put the release's `bin` directory on
+`PATH`; the plugin resolves `flecha` first and selects its sibling
+`flecha-lsp`. Alternatively, configure their absolute paths before plugins
+load:
+
+```lua
+vim.g.flecha_lsp_cmd = { "/path/to/flecha-lsp" }
+vim.g.flecha_compiler_path = "/path/to/flecha"
+```
+
+The nearest enclosing `longbow.toml` or `.git` directory becomes the workspace
+root. Use `:FlechaLspInfo` to inspect the resolved configuration. Set
+`vim.g.flecha_lsp_autostart = 0` before plugin loading to retain only syntax,
+indentation, and Longbow commands.
+
+In a Longbow project, `<leader>rr` runs `longbow run` and opens its output in
+the quickfix window. It is available immediately after starting Neovim at the
+project root, even with no file open. A named buffer is saved first and its
+nearest enclosing `longbow.toml` is used. Diagnostics include their file, line,
+and column. Select an item and press `<leader>fe` to open its exact source line.
+Enter performs the same exact-line jump. The command form is `:LongbowRun`.
+Use `<leader>rt` (or `:LongbowTest`) to run
+`longbow test <project-root> --verbose` and place verbose test output in the
+same quickfix workflow. On failure, `<leader>fe` opens the selected failed
+test declaration, or the first navigable failure when a summary line is
+selected.
+
 To upgrade, replace the existing `flecha.nvim` directory with the directory
 from the new release. To uninstall, remove that `flecha.nvim` directory.
 
@@ -136,48 +161,6 @@ ln -s /path/to/flecha/editors/neovim \
     ~/.local/share/nvim/site/pack/flecha/start/flecha.nvim
 ```
 
-Run `make test-neovim` from a checkout to exercise filetype detection, syntax
-groups, buffer settings, and indentation headlessly.
-
-### Enable diagnostics in Neovim 0.11
-
-Neovim 0.11 provides `vim.lsp.config` and `vim.lsp.enable` in its built-in LSP
-client. Add this configuration after installing the runtime plugin and the two
-executables:
-
-```lua
-vim.lsp.config('flecha_lsp', {
-  cmd = { 'flecha-lsp' },
-  filetypes = { 'flecha' },
-  root_markers = { 'longbow.toml', '.git' },
-})
-
-vim.lsp.enable('flecha_lsp')
-```
-
-If the executables are not on the editor's `PATH`, configure their absolute
-paths instead:
-
-```lua
-vim.lsp.config('flecha_lsp', {
-  cmd = { '/absolute/path/to/flecha-lsp' },
-  cmd_env = {
-    FLECHA_COMPILER = '/absolute/path/to/flecha',
-  },
-  filetypes = { 'flecha' },
-  root_markers = { 'longbow.toml', '.git' },
-})
-
-vim.lsp.enable('flecha_lsp')
-```
-
-Open a `.fl` file inside the project and run `:checkhealth vim.lsp`. The active
-client should be named `flecha_lsp`; syntax or semantic errors should appear as
-ordinary Neovim diagnostics.
-
-## Current language-server scope
-
-The first release intentionally provides diagnostics and full-document
-synchronization. Completion, hover, go-to-definition, references, rename,
-formatting, semantic tokens, cancellation, and multi-workspace process pools
-remain future work.
+Run `make test-neovim` from a checkout to exercise language-server discovery
+and reuse, filetype detection, syntax groups, buffer settings, and indentation
+headlessly.

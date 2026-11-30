@@ -37,6 +37,8 @@ const titleFromName = (name) =>
 		.replaceAll('_', ' ')
 		.replace(/\b\w/g, (letter) => letter.toUpperCase());
 
+const websiteDocName = (name) => `${name.slice(0, -3).replaceAll('.', '-')}.md`;
+
 const exampleOverrides = new Map([
 	[
 		'modules/src/main.fl',
@@ -229,7 +231,11 @@ function splitTitle(markdown, fallback) {
 function rewriteLinks(markdown) {
 	return markdown
 		.replaceAll(
-			/\]\(\.\.\/(std\/src|examples|cmake)\/([^\s)#]+)(#[^)]+)?\)/gi,
+			/\]\(\.\.\/CHANGELOG\.md(#[^)]+)?\)/gi,
+			'](/docs/reference/changelog/$1)',
+		)
+		.replaceAll(
+			/\]\(\.\.\/(std\/src|examples|cmake|src)\/([^\s)#]+)(#[^)]+)?\)/gi,
 			(_match, area, path, anchor = '') =>
 				`](https://github.com/segfaultcafe/flecha/blob/master/${area}/${path}${anchor})`,
 		)
@@ -248,7 +254,11 @@ function rewriteLinks(markdown) {
 		)
 		.replaceAll(/\]\(\.\.\/examples\/([a-z0-9_/-]+)\.fl(#[^)]+)?\)/gi, '](/examples/$1/$2)')
 		.replaceAll(/\]\(docs\/([a-z0-9_/-]+)\.md(#[^)]+)?\)/gi, '](/docs/reference/$1/$2)')
-		.replaceAll(/\]\((?:\.\/)?([a-z0-9_/-]+)\.md(#[^)]+)?\)/gi, '](/docs/reference/$1/$2)')
+		.replaceAll(
+			/\]\((?:\.\/)?([a-z0-9_/-]+(?:\.[a-z0-9_/-]+)*)\.md(#[^)]+)?\)/gi,
+			(_match, path, anchor = '') =>
+				`](/docs/reference/${path.replaceAll('.', '-')}/${anchor})`,
+		)
 		.replaceAll(/\]\(\.\.\/SPEC\.md(#[^)]+)?\)/gi, '](/docs/specification/$1)')
 		.replaceAll(
 			/\]\(\.\.\/README\.md(#[^)]+)?\)/gi,
@@ -382,7 +392,7 @@ mkdirSync(examplesTarget, { recursive: true });
 
 const docs = readdirSync(docsSource).filter((name) => name.endsWith('.md')).sort();
 for (const name of docs) {
-	writeMarkdownPage(join(docsSource, name), join(docsTarget, name), `docs/${name}`);
+	writeMarkdownPage(join(docsSource, name), join(docsTarget, websiteDocName(name)), `docs/${name}`);
 }
 
 writeMarkdownPage(

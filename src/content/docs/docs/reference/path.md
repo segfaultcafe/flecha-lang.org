@@ -1,9 +1,9 @@
 ---
 title: "Lexical paths"
-description: "The exact v0.3 declarations and focused tests are indexed in the standard-library reference."
+description: "The current v0.4 declarations and focused tests are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/path.md
 ---
-The exact v0.3 declarations and focused tests are indexed in the
+The current v0.4 declarations and focused tests are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-io-path).
 
 Import `lib::std::io::path` for platform-aware lexical path operations. These
