@@ -5,7 +5,7 @@ description: Current Flecha releases and project status.
 
 ## 0.4.0
 
-Released November 29, 2026. Flecha 0.4.0 is the behavior, async-foundation,
+Released November 30, 2026. Flecha 0.4.0 is the behavior, async-foundation,
 language-server, and native-distribution release. The compiler, Longbow,
 runtime, standard library, `flecha-lsp`, and editor clients remain one
 coordinated toolchain.
