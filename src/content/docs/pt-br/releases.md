@@ -5,7 +5,7 @@ description: Versões atuais da Flecha e status do projeto.
 
 ## 0.4.0
 
-Lançada em 29 de novembro de 2026. A Flecha 0.4.0 é a versão de behaviors,
+Lançada em 30 de novembro de 2026. A Flecha 0.4.0 é a versão de behaviors,
 base async, language server e distribuição nativa. Compilador, Longbow,
 runtime, biblioteca padrão, `flecha-lsp` e clientes de editor formam um só
 toolchain coordenado.
