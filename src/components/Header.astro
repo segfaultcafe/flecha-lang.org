@@ -21,6 +21,7 @@ const nav = portuguese
 		{nav.map(([label, slug]) => <a href={`${prefix}/${slug}/`}>{label}</a>)}
 	</nav>
 	<div class="sl-flex search-slot print:hidden">{shouldRenderSearch && <Search />}</div>
+	<div class="sl-flex mobile-language print:hidden"><LanguageSelect /></div>
 	<div class="sl-hidden md:sl-flex print:hidden right-group">
 		<div class="sl-flex social-icons"><SocialIcons /></div>
 		<ThemeSelect />
@@ -38,6 +39,8 @@ const nav = portuguese
 		.right-group, .social-icons { gap: 1rem; align-items: center; }
 		.social-icons::after { content: ''; height: 2rem; border-inline-end: 1px solid var(--sl-color-gray-5); }
 		.search-slot { min-width: 0; }
+		.mobile-language { align-items: center; min-width: 0; }
+		@media (min-width: 50rem) { .mobile-language { display: none; } }
 		@media (min-width: 80rem) { nav { display: flex; } }
 	}
 </style>

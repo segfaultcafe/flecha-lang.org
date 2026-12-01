@@ -10,7 +10,7 @@ editUrl: https://github.com/segfaultcafe/flecha/edit/master/examples/callback_al
 // Build from the repository root:
 // build/flecha build examples/callback_algorithms.fl \
 //     --lib std=std/src -o /tmp/flecha-callback-algorithms
-// Returns 42 after exercising every v0.2.0 callback form.
+// Returns 42 after exercising every supported callback form.
 
 module callback_algorithms;
 

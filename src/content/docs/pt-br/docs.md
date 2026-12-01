@@ -6,10 +6,8 @@ description: Documentação da linguagem, compilador, ferramentas, implementaç�
 A documentação da Flecha é sincronizada do repositório do compilador. A jornada principal está disponível em português do Brasil; a referência técnica completa permanece em inglês durante a tradução gradual.
 
 :::note[Limite de versão]
-A referência foi sincronizada do commit exato da v0.4.0. As fixtures dos
-tutoriais continuam sendo uma linha de base v0.3.0 qualificada separadamente
-até que manifests, locks, comandos e saídas sejam requalificados em conjunto;
-essas páginas identificam esse limite explicitamente.
+A referência foi sincronizada do commit exato da v0.4.0, e as fixtures dos
+tutoriais são qualificadas com o toolchain oficial correspondente da v0.4.0.
 :::
 
 ## Comece aqui

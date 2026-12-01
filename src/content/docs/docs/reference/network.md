@@ -9,7 +9,7 @@ The current v0.4 declarations and focused tests are indexed in the
 The networking surface provides portable IPv4 and IPv6 address and
 socket-address values, blocking hostname resolution, owning blocking TCP
 streams and listeners, and owning blocking UDP sockets. Async I/O, HTTP, TLS,
-and service frameworks remain outside the 0.3 standard library.
+and service frameworks remain outside the current standard library.
 
 ## IPv4 addresses
 
