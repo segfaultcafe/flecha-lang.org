@@ -77,7 +77,7 @@ const exampleOverrides = new Map([
 	['ledger/src/commands.fl', { slug: 'ledger/src/commands', title: 'Ledger commands', description: 'Implement create, append, verify, and list operations for the deterministic ledger.' }],
 	['ledger/src/model.fl', { slug: 'ledger/src/model', title: 'Ledger model', description: 'Define ledger blocks, constants, error values, and hash-chain validation.' }],
 	['ledger/src/storage.fl', { slug: 'ledger/src/storage', title: 'Ledger storage', description: 'Load, validate, and append canonical records through Flecha file and buffered I/O.' }],
-	['standard_library/src/main.fl', { slug: 'standard_library/src/main', title: 'Standard-library qualification program', description: 'Run one installed-toolchain program across the complete public v0.3 standard-library surface.' }],
+	['standard_library/src/main.fl', { slug: 'standard_library/src/main', title: 'Standard-library qualification program', description: 'Run one installed-toolchain program across the complete public v0.4 standard-library surface.' }],
 	['standard_library/src/public_api.fl', { slug: 'standard_library/src/public_api', title: 'Standard-library public API fixture', description: 'Exercise every public standard-library module from a normal Flecha application.' }],
 	['standard_library/src/public_api_test.fl', { slug: 'standard_library/src/public_api_test', title: 'Standard-library public API tests', description: 'Compile and execute the public standard-library qualification fixture through Flecha tests.' }],
 ]);
@@ -318,6 +318,13 @@ function releaseBody(changelog, version) {
 	return changelog.slice(bodyStart, nextHeading < 0 ? undefined : nextHeading).trim();
 }
 
+function changelogBody(changelog) {
+	return splitTitle(changelog, 'Changelog').body.replace(
+		/^## Unreleased\r?\n(?:\s*\r?\n)*(?=## )/,
+		'',
+	);
+}
+
 function exampleLink({ slug, title }) {
 	return `- [${title.replace(/ example$| diagnostics$/, '')}](/examples/${slug}/)`;
 }
@@ -404,7 +411,7 @@ writeMarkdownPage(
 const changelog = readFileSync(changelogSource, 'utf8');
 writeMarkdownBodyPage(join(docsTarget, 'changelog.md'), {
 	title: 'Changelog and release history',
-	body: splitTitle(changelog, 'Changelog').body,
+	body: changelogBody(changelog),
 	sourcePath: 'CHANGELOG.md',
 	description: 'Current Flecha development changes and the complete tagged release history.',
 });

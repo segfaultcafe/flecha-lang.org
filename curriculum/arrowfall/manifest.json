@@ -3,8 +3,8 @@
   "project": "Arrowfall",
   "language": "Flecha",
   "toolchain": {
-    "version": "0.3.0",
-    "tag_commit": "6dcea41dbdbee65773747b8474780977b6bb5fd0"
+    "version": "0.4.0",
+    "tag_commit": "c6a994fc36b91296bdcd56313b83b7ecdd800d21"
   },
   "style": {
     "braces": "K&R expanded bodies",

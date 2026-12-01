@@ -66,7 +66,7 @@
 +        "path": "."
 +      },
 +      "version": "0.1.0",
-+      "flecha": ">=0.3.0, <0.4.0",
++      "flecha": ">=0.4.0, <0.5.0",
 +      "dependencies": {
 +        "std": "toolchain-std"
 +      }
@@ -88,7 +88,7 @@
 +name = "arrowfall-step-01"
 +version = "0.1.0"
 +kind = "program"
-+flecha = ">=0.3.0, <0.4.0"
++flecha = ">=0.4.0, <0.5.0"
 +
 +[dependencies]
 --- /dev/null

@@ -72,7 +72,9 @@ export default defineConfig({
 			filter: (page) => {
 				const pathname = new URL(page).pathname;
 				if (!pathname.startsWith('/pt-br/')) return true;
-				return pathname.startsWith('/pt-br/tutorials/') || new Set([
+				return pathname.startsWith('/pt-br/tutorials/')
+					|| pathname.startsWith('/pt-br/docs/versions/')
+					|| new Set([
 					'/pt-br/',
 					'/pt-br/install/',
 					'/pt-br/learn/',
@@ -147,6 +149,15 @@ export default defineConfig({
 								{ label: 'Longbow', slug: 'docs/reference/longbow' },
 								{ label: 'Package ecosystem', slug: 'docs/reference/package_ecosystem' },
 								{ label: 'v0.4 standard-library API', slug: 'docs/reference/standard_library' },
+							],
+						},
+						{
+							label: 'Documentation versions',
+							translations: { 'pt-br': 'Versões da documentação' },
+							items: [
+								{ label: 'Current v0.4 documentation', translations: { 'pt-br': 'Documentação atual v0.4' }, slug: 'docs' },
+								{ label: 'Older versions', translations: { 'pt-br': 'Versões anteriores' }, slug: 'docs/versions' },
+								{ label: 'Flecha 0.3 archive', translations: { 'pt-br': 'Arquivo da Flecha 0.3' }, slug: 'docs/versions/v0-3' },
 							],
 						},
 						{

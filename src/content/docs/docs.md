@@ -6,10 +6,8 @@ description: Current Flecha v0.4 language, standard-library, package, compiler, 
 Flecha's documentation is synced from the compiler repository so the guides here track the implementation while this website remains independently deployable.
 
 :::note[Version boundary]
-The reference pages are synced from the exact v0.4.0 release commit. The
-existing tutorial fixtures remain a separately qualified v0.3.0 curriculum
-baseline until their manifests, locks, commands, and recorded output are
-requalified together; those pages say so explicitly.
+The reference pages are synced from the exact v0.4.0 release commit, and the
+tutorial fixtures are qualified with the matching official v0.4.0 toolchain.
 :::
 
 ## Start here

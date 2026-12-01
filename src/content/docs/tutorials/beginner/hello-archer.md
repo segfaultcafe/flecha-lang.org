@@ -1,10 +1,10 @@
 ---
 title: '1. Hello, Archer!'
-description: Install the v0.3.0 toolchain, create one Longbow project, and compile and run your first Flecha program.
+description: Install the v0.4.0 toolchain, create one Longbow project, and compile and run your first Flecha program.
 ---
 
-**Prerequisite:** install the [frozen Flecha v0.3.0 curriculum toolchain](https://github.com/segfaultcafe/flecha/releases/tag/v0.3.0) and confirm that `flecha
---version` and `longbow --version` both report `0.3.0`.
+**Prerequisite:** install the [current Flecha v0.4.0 toolchain](/install/) and
+confirm that `flecha --version` and `longbow --version` both report `0.4.0`.
 
 Create a project:
 

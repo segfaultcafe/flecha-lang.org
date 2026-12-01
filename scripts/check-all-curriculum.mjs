@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-for (const script of ['check-curriculum.mjs', 'check-main-practice.mjs', 'check-arrowfall.mjs']) {
+for (const script of ['check-version-policy.mjs', 'check-curriculum.mjs', 'check-main-practice.mjs', 'check-arrowfall.mjs']) {
 	const result = spawnSync(process.execPath, [join(root, 'scripts', script), ...process.argv.slice(2)], {
 		cwd: root,
 		encoding: 'utf8',

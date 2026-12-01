@@ -1,6 +1,6 @@
 ---
 title: "Standard-library qualification program"
-description: "Run one installed-toolchain program across the complete public v0.3 standard-library surface."
+description: "Run one installed-toolchain program across the complete public v0.4 standard-library surface."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/examples/standard_library/src/main.fl
 ---
 
@@ -10,7 +10,7 @@ editUrl: https://github.com/segfaultcafe/flecha/edit/master/examples/standard_li
 module main;
 
 // This is deliberately exhaustive. It is the executable package-layout check
-// for every public standard-library module documented for Flecha 0.3.
+// for every public standard-library module documented for Flecha 0.4.
 @imports
     :: lib::std::bytes::buffer
     :: lib::std::bytes::sequence
