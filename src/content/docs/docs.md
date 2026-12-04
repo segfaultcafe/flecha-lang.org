@@ -6,8 +6,8 @@ description: Current Flecha v0.4 language, standard-library, package, compiler, 
 Flecha's documentation is synced from the compiler repository so the guides here track the implementation while this website remains independently deployable.
 
 :::note[Version boundary]
-The reference pages are synced from the exact v0.4.0 release commit, and the
-tutorial fixtures are qualified with the matching official v0.4.0 toolchain.
+The reference pages are synced from the exact v0.4.1 release commit, and the
+tutorial fixtures are qualified with the matching official v0.4.1 toolchain.
 :::
 
 ## Start here
@@ -22,6 +22,7 @@ tutorial fixtures are qualified with the matching official v0.4.0 toolchain.
 
 ## New in 0.4
 
+- [0.4.1 analyzer diagnostics and release-tooling fixes](/docs/reference/release_0_4_1/)
 - [0.4.0 release and upgrade notes](/docs/reference/release_0_4_0/)
 - [Signature-only interfaces](/docs/reference/interfaces-v0-4/) and [typed behaviors](/docs/reference/behaviors-v0-4/)
 - [Scoped single-threaded async design](/docs/reference/async-design/)
@@ -73,7 +74,7 @@ Implementation references cover [semantic analysis](/docs/reference/semantic_ana
 
 ## Current release and history
 
-- [Flecha v0.4.0 release and upgrade notes](/docs/reference/release_0_4_0/)
+- [Flecha v0.4.1 release and upgrade notes](/docs/reference/release_0_4_1/)
 - [Flecha v0.3 release contract](/docs/reference/release_0_3/)
 - [Changelog and current development](/docs/reference/changelog/)
 - [Tagged releases](/releases/)

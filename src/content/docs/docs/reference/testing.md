@@ -1,9 +1,9 @@
 ---
 title: "Testing assertions"
-description: "The current v0.4 declarations and focused tests are indexed in the standard-library reference."
+description: "The exact v0.3 declarations and focused tests are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/testing.md
 ---
-The current v0.4 declarations and focused tests are indexed in the
+The exact v0.3 declarations and focused tests are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-tests-testing).
 
 Flecha test modules receive a `testing::UnitTest` and record checks through

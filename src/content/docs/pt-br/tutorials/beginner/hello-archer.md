@@ -1,10 +1,10 @@
 ---
 title: '1. Olá, Arqueiro!'
-description: Instale o toolchain v0.4.0, crie um projeto Longbow e compile e execute seu primeiro programa Flecha.
+description: Instale o toolchain v0.4.1, crie um projeto Longbow e compile e execute seu primeiro programa Flecha.
 ---
 
-**Pré-requisito:** instale o [toolchain Flecha v0.4.0 atual](/pt-br/install/) e
-confirme que `flecha --version` e `longbow --version` mostram `0.4.0`.
+**Pré-requisito:** instale o [toolchain Flecha v0.4.1 atual](/pt-br/install/) e
+confirme que `flecha --version` e `longbow --version` mostram `0.4.1`.
 
 Crie um projeto:
 

@@ -252,6 +252,7 @@ export default defineConfig({
 							translations: { 'pt-br': 'Histórico do projeto' },
 							items: [
 								{ label: 'Changelog and current development', slug: 'docs/reference/changelog' },
+								{ label: 'Flecha 0.4.1 release', slug: 'docs/reference/release_0_4_1' },
 								{ label: 'Flecha 0.4.0 release', slug: 'docs/reference/release_0_4_0' },
 								{ label: 'JSON behavior migration', slug: 'docs/reference/json-library-migration' },
 								{ label: 'Flecha 0.3.3 release', slug: 'docs/reference/release_0_3_3' },

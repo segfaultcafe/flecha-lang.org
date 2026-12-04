@@ -1,9 +1,9 @@
 ---
 title: "Operating-system context"
-description: "The current v0.4 declarations and focused tests are indexed in the standard-library reference."
+description: "The exact v0.3 declarations and focused tests are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/os.md
 ---
-The current v0.4 declarations and focused tests are indexed in the
+The exact v0.3 declarations and focused tests are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-os-arguments).
 
 Import `lib::std::os::arguments` to capture the command-line arguments

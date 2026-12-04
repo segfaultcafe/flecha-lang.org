@@ -110,7 +110,7 @@ packages receive neither unrestricted compiler execution nor arbitrary AST
 access. Derived signatures are registered before bodies are checked, and exact
 target overrides replace derived bodies. The versioned v0.3 contract remains
 in the [0.3 release notes](/docs/reference/release_0_3/#temporary-json-compiler-contract), while the replacement is
-specified in the [behavior model](/docs/reference/behaviors-v0-4/).
+specified in [behaviors-v0.4.md](/docs/reference/behaviors-v0-4/).
 
 More generally, every decoration usable in 0.3.x requires a compiler
 counterpart: a source declaration only exposes its name and cannot define new

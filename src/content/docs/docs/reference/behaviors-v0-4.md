@@ -1,6 +1,6 @@
 ---
 title: "Behaviors and decorations for Flecha 0.4"
-description: "Status: accepted by IFG 2026-0006; typed decorations, behavior declarations, bounded reflection, concrete derivation, and ordinary lowering are implemented."
+description: "Status: accepted by IFG 2026-0006; typed decorations, behavior declarations, bounded reflection, concrete derivation, and ordinary lowering are implemented…"
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/behaviors-v0.4.md
 ---
 Status: accepted by [IFG 2026-0006](IFG/IFG_2026_0006.txt); typed decorations,

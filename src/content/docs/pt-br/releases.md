@@ -3,6 +3,22 @@ title: Versões
 description: Versões atuais da Flecha e status do projeto.
 ---
 
+## 0.4.1
+
+Lançada em 4 de dezembro de 2026. A Flecha 0.4.1 é uma correção focada de
+confiabilidade e tooling de release para o toolchain 0.4. Diagnósticos de
+declarações duplicadas agora mostram nomes de membros do código-fonte em vez
+de prefixos internos de módulos lógicos, e a automação usa o contrato final do
+Marketplace com OIDC para publicar exatamente o VSIX qualificado pela versão
+do GitHub.
+
+A linguagem, ABI do runtime, API da biblioteca padrão, formato de pacotes e
+matriz de plataformas permanecem iguais à 0.4.0. Projetos 0.4 e locks do
+Longbow existentes não exigem alterações no código ou no manifesto.
+
+[Baixe a Flecha v0.4.1 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.1)
+ou leia as [notas completas — em inglês](/docs/reference/release_0_4_1/).
+
 ## 0.4.0
 
 Lançada em 30 de novembro de 2026. A Flecha 0.4.0 é a versão de behaviors,
@@ -173,8 +189,8 @@ Flecha ainda não possui uma linguagem ou ABI estável. Leia as notas de cada ve
 
 ## Desenvolvimento atual
 
-Flecha v0.4.0 é a versão marcada mais recente. O branch `master` pode conter
+Flecha v0.4.1 é a versão marcada mais recente. O branch `master` pode conter
 mudanças destinadas a uma versão futura; use a tag quando precisar do contrato
-do toolchain 0.4.0.
+do toolchain 0.4.1.
 
-Consulte a [versão v0.4.0 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.0), as [notas completas — em inglês](/docs/reference/release_0_4_0/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Consulte a [versão v0.4.1 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.1), as [notas completas — em inglês](/docs/reference/release_0_4_1/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

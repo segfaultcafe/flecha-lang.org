@@ -15,8 +15,8 @@ learning path.
 
 ## Current version
 
-- **Flecha 0.4.0:** use the [current documentation](/docs/),
-  [tutorials](/learn/), and [release notes](/docs/reference/release_0_4_0/).
+- **Flecha 0.4.1:** use the [current documentation](/docs/),
+  [tutorials](/learn/), and [release notes](/docs/reference/release_0_4_1/).
 
 ## Older versions
 

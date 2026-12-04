@@ -3,6 +3,20 @@ title: "Changelog and release history"
 description: "Current Flecha development changes and the complete tagged release history."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/CHANGELOG.md
 ---
+## 0.4.1 - 2026-12-04
+
+Flecha 0.4.1 is a focused correctness and release-tooling patch for the 0.4
+toolchain. It does not change the language, runtime ABI, standard-library API,
+or package format. See the [release and upgrade notes](/docs/reference/release_0_4_1/)
+for installation and compatibility details.
+
+### Fixed
+
+- Analyzer duplicate-declaration diagnostics show source-level member names
+  instead of leaking internal `$mN$` logical-module prefixes.
+- Visual Studio Marketplace publication uses the final OIDC-capable `vsce`
+  contract and publishes the exact VSIX qualified by the GitHub release.
+
 ## 0.4.0 - 2026-11-30
 
 Flecha 0.4.0 adds typed behavior derivation, signature-only interfaces,
