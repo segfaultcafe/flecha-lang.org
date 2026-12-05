@@ -1,6 +1,6 @@
 # Deterministic Ledger
 
-`ledger` is Flecha 0.4.0's persistence north-star example. It creates an
+`ledger` is Flecha 0.4.1's persistence north-star example. It creates an
 append-only chain, links every block through SHA-256, reloads and validates the
 complete file before appending, and rejects malformed, truncated, reordered,
 or tampered storage.

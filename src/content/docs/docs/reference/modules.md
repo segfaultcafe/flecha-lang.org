@@ -1,12 +1,12 @@
 ---
 title: "Modules and imports"
-description: "Flecha modules are logical scopes assembled from source units, with selected imports, aliases, namespace attachments, and explicit visibility boundaries."
+description: "> Flecha 0.4 blocker: Namespace Attachment > extends this model by allowing source units in physical submodule folders to > contribute to logical modules in…"
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/modules.md
 ---
-Flecha 0.4 extends this model with [namespace attachment](/docs/reference/namespace-attachments/),
-allowing source units in physical submodule folders to contribute to logical
-modules in a strict ancestor namespace. The attached namespace participates in
-module identity, visibility, imports, and logical test pairing.
+> **Flecha 0.4 blocker:** [Namespace Attachment](IFG/IFG_2026_0001.txt)
+> extends this model by allowing source units in physical submodule folders to
+> contribute to logical modules in an ancestor namespace. The contract is
+> accepted but not yet implemented; the rules below describe current behavior.
 
 Beginning with Flecha 0.2.1, a module is a logical scope assembled from source
 units, not a single file. Every `.fl` file declares the logical module it

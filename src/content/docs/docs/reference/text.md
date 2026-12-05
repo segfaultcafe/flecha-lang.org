@@ -1,9 +1,9 @@
 ---
 title: "Text utilities"
-description: "The current v0.4 declarations and focused tests are indexed in the standard-library reference."
+description: "The exact v0.3 declarations and focused tests are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/text.md
 ---
-The current v0.4 declarations and focused tests are indexed in the
+The exact v0.3 declarations and focused tests are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-text-strings).
 
 Flecha's standard text modules build on the byte-oriented `string` and

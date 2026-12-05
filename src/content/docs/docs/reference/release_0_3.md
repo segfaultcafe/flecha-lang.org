@@ -747,7 +747,7 @@ interfaces through bounded field iteration. The decoration applications remain
 expressible. The generated v0.3 method API is stable for the 0.3.x line, while
 the v0.4 proposal moves type-level factories to ordinary generic functions.
 The current direction and safety boundary are documented in
-[behavior model](/docs/reference/behaviors-v0-4/), with the shipped contract retained in
+[behaviors-v0.4.md](/docs/reference/behaviors-v0-4/), with the shipped contract retained in
 [decorations.md](/docs/reference/decorations/).
 
 ## Explicit non-goals

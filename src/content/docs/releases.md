@@ -3,6 +3,21 @@ title: Releases
 description: Current Flecha releases and project status.
 ---
 
+## 0.4.1
+
+Released December 4, 2026. Flecha 0.4.1 is a focused correctness and
+release-tooling patch for the 0.4 toolchain. Duplicate-declaration diagnostics
+now show source-level member names instead of internal logical-module prefixes,
+and the release automation uses the final OIDC-capable Marketplace contract to
+publish the exact VSIX qualified by the GitHub release.
+
+The language, runtime ABI, standard-library API, package format, and supported
+target matrix are unchanged from 0.4.0. Existing 0.4 projects and Longbow locks
+require no source or manifest changes.
+
+[Download Flecha v0.4.1 on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.1)
+or read the [complete release and upgrade notes](/docs/reference/release_0_4_1/).
+
 ## 0.4.0
 
 Released November 30, 2026. Flecha 0.4.0 is the behavior, async-foundation,
@@ -169,8 +184,8 @@ Flecha has not reached a stable language or ABI. Read each release's notes and p
 
 ## Current development
 
-Flecha v0.4.0 is the latest tagged release. The `master` branch may contain
+Flecha v0.4.1 is the latest tagged release. The `master` branch may contain
 changes intended for a future release; use the tag when you need the documented
-0.4.0 toolchain.
+0.4.1 toolchain.
 
-Read the [v0.4.0 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.0), the [complete release and upgrade notes](/docs/reference/release_0_4_0/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Read the [v0.4.1 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.1), the [complete release and upgrade notes](/docs/reference/release_0_4_1/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

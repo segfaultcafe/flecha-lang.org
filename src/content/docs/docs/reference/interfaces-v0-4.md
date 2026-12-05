@@ -1,6 +1,6 @@
 ---
 title: "Interfaces for Flecha 0.4"
-description: "Status: accepted language contract; implemented in the reference compiler."
+description: "Status: accepted language contract; implemented in the reference compiler"
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/interfaces-v0.4.md
 ---
 Status: accepted language contract; implemented in the reference compiler
@@ -1094,6 +1094,6 @@ The following are deliberately outside this contract:
 - unrestricted compile-time reflection or metaprogramming.
 
 Behavior derivation is specified separately in
-[behavior model](/docs/reference/behaviors-v0-4/). It must not weaken the interface
+[behaviors-v0.4.md](/docs/reference/behaviors-v0-4/). It must not weaken the interface
 identity, composition, transition, visibility, borrow, dispatch, or allocation
 contracts specified here.

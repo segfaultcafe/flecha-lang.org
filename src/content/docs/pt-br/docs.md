@@ -6,8 +6,8 @@ description: Documentação da linguagem, compilador, ferramentas, implementaç�
 A documentação da Flecha é sincronizada do repositório do compilador. A jornada principal está disponível em português do Brasil; a referência técnica completa permanece em inglês durante a tradução gradual.
 
 :::note[Limite de versão]
-A referência foi sincronizada do commit exato da v0.4.0, e as fixtures dos
-tutoriais são qualificadas com o toolchain oficial correspondente da v0.4.0.
+A referência foi sincronizada do commit exato da v0.4.1, e as fixtures dos
+tutoriais são qualificadas com o toolchain oficial correspondente da v0.4.1.
 :::
 
 ## Comece aqui
@@ -22,6 +22,7 @@ tutoriais são qualificadas com o toolchain oficial correspondente da v0.4.0.
 
 ## Novidades da 0.4
 
+- [Correções de diagnósticos e tooling da 0.4.1 — inglês](/docs/reference/release_0_4_1/)
 - [Notas de lançamento e atualização da 0.4.0 — inglês](/docs/reference/release_0_4_0/)
 - [Interfaces somente de assinaturas — inglês](/docs/reference/interfaces-v0-4/) e [behaviors tipados — inglês](/docs/reference/behaviors-v0-4/)
 - [Projeto async single-threaded com escopo — inglês](/docs/reference/async-design/)
@@ -40,7 +41,7 @@ tutoriais são qualificadas com o toolchain oficial correspondente da v0.4.0.
 
 ## Versão atual e histórico
 
-- [Notas da Flecha v0.4.0 — inglês](/docs/reference/release_0_4_0/)
+- [Notas da Flecha v0.4.1 — inglês](/docs/reference/release_0_4_1/)
 - [Contrato de lançamento v0.3 — inglês](/docs/reference/release_0_3/)
 - [Changelog e desenvolvimento atual — inglês](/docs/reference/changelog/)
 - [Versões publicadas](/pt-br/releases/)

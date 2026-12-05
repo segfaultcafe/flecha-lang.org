@@ -1,6 +1,6 @@
 ---
 title: "Flecha package ecosystem"
-description: "Flecha distributes independently versioned libraries as source packages. Longbow resolves, downloads, verifies, caches, and publishes those packages…"
+description: "Flecha distributes independently versioned libraries as source packages. Longbow resolves, downloads, verifies, caches, and publishes those packages. The…"
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/package_ecosystem.md
 ---
 Flecha distributes independently versioned libraries as source packages.

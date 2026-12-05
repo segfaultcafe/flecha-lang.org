@@ -1,9 +1,9 @@
 ---
 title: "Cryptography"
-description: "The current v0.4 declarations and focused tests are indexed in the standard-library reference."
+description: "The exact v0.3 declarations and focused tests are indexed in the standard-library reference."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/docs/cryptography.md
 ---
-The current v0.4 declarations and focused tests are indexed in the
+The exact v0.3 declarations and focused tests are indexed in the
 [standard-library reference](/docs/reference/standard_library/#std-cryptography-sha2).
 
 The `std::cryptography::sha2` module provides portable SHA-256 and SHA-512.

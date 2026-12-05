@@ -1,10 +1,10 @@
 {
   "repository": "segfaultcafe/flecha",
-  "commit": "c6a994fc36b91296bdcd56313b83b7ecdd800d21",
-  "toolchain": "0.4.0",
+  "commit": "a390701c7ecbb800d50683fcbc60de12872856f1",
+  "toolchain": "0.4.1",
   "purpose": "Concrete, compiler-qualified practice evidence for the main five-level curriculum",
   "adaptations": [
-    "project manifests resolve the v0.4.0 toolchain standard library instead of a source-tree-relative copy",
+    "project manifests resolve the v0.4.1 toolchain standard library instead of a source-tree-relative copy",
     "error_values uses a non-conflicting ParseIssue name and prints the successful quotient",
     "foreign_add is the complete embedded-C example documented by the v0.3 extern reference"
   ]
