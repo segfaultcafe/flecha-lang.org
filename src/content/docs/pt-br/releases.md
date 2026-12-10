@@ -3,6 +3,22 @@ title: Versões
 description: Versões atuais da Flecha e status do projeto.
 ---
 
+## 0.4.2
+
+Lançada em 10 de dezembro de 2026. A Flecha 0.4.2 restaura a conversão
+explícita de um valor de enum para o tipo inteiro exato declarado como base.
+Tanto `value.cast<T>` quanto `value as T` são aceitos quando `T` corresponde a esse
+tipo; conversões para outros tipos numéricos e de inteiros para enums continuam
+rejeitadas.
+
+Os diagnósticos para variantes ausentes de enum e de erro agora também mostram
+nomes de tipos do código-fonte em vez de prefixos internos de módulos lógicos
+como `$m2$`. A ABI do runtime, API da biblioteca padrão, formato de pacotes e
+matriz de plataformas permanecem iguais à 0.4.1.
+
+[Baixe a Flecha v0.4.2 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.2)
+ou leia as [notas completas — em inglês](/docs/reference/release_0_4_2/).
+
 ## 0.4.1
 
 Lançada em 4 de dezembro de 2026. A Flecha 0.4.1 é uma correção focada de
@@ -189,8 +205,8 @@ Flecha ainda não possui uma linguagem ou ABI estável. Leia as notas de cada ve
 
 ## Desenvolvimento atual
 
-Flecha v0.4.1 é a versão marcada mais recente. O branch `master` pode conter
+Flecha v0.4.2 é a versão marcada mais recente. O branch `master` pode conter
 mudanças destinadas a uma versão futura; use a tag quando precisar do contrato
-do toolchain 0.4.1.
+do toolchain 0.4.2.
 
-Consulte a [versão v0.4.1 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.1), as [notas completas — em inglês](/docs/reference/release_0_4_1/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Consulte a [versão v0.4.2 no GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.2), as [notas completas — em inglês](/docs/reference/release_0_4_2/) ou o [changelog atual no GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

@@ -16,7 +16,7 @@ FLECHA_SOURCE_DIR=../flecha npm run sync:content
 npm run dev
 ```
 
-The generated reference and example pages are committed so the website can deploy independently. Run `npm run sync:content` after the compiler documentation changes. The reference and curriculum are qualified against the exact Flecha 0.4.1 release toolchain.
+The generated reference and example pages are committed so the website can deploy independently. Run `npm run sync:content` after the compiler documentation changes. The reference and curriculum are qualified against the exact Flecha 0.4.2 release toolchain.
 
 The main Beginner → Basic → Intermediate → Advanced → Unsafe learning path is
 defined once in [`src/data/curriculum.mjs`](src/data/curriculum.mjs). The
@@ -34,15 +34,15 @@ Standalone references and examples intentionally do not render pagination.
 npm ci
 npm run check
 npm run check:editorial
-npm run check:curriculum -- --toolchain /path/to/flecha-0.4.1-linux-x86_64
+npm run check:curriculum -- --toolchain /path/to/flecha-0.4.2-linux-x86_64
 npm run build
 npm run check:links
 npx --no-install wrangler deploy --dry-run
 ```
 
-`check:curriculum` validates the v0.4.1 marked examples, 15 concrete
+`check:curriculum` validates the v0.4.2 marked examples, 15 concrete
 main-track practice checkpoints, and all seven ARROWFALL snapshots. With
-`--toolchain`, it executes their documented Flecha/Longbow 0.4.1 checks,
+`--toolchain`, it executes their documented Flecha/Longbow 0.4.2 checks,
 builds, tests, and runs; compares exact output and exit status; and runs
 ARROWFALL's final ANSI, seed, option, victory, and defeat golden campaign.
 `check:editorial` enforces the structural parts of the repository's normative

@@ -1,13 +1,13 @@
 ---
 title: Install Flecha
-description: Install the complete Flecha 0.4.1 toolchain, including the compiler, Longbow, flecha-lsp, runtime, standard library, and editor integrations.
+description: Install the complete Flecha 0.4.2 toolchain, including the compiler, Longbow, flecha-lsp, runtime, standard library, and editor integrations.
 ---
 
-Flecha 0.4.1 ships the compiler, Longbow, `flecha-lsp`, runtime, standard
+Flecha 0.4.2 ships the compiler, Longbow, `flecha-lsp`, runtime, standard
 library, VS Code extension, and Neovim plugin as one coordinated toolchain.
 Use the tagged release rather than `master` when you need a repeatable install.
 
-[Download Flecha v0.4.1 from GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.1),
+[Download Flecha v0.4.2 from GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.2),
 then read the [release and upgrade notes](/docs/reference/release_0_4_0/) for
 language changes and the [distribution guide](/docs/reference/distribution/)
 for channel status and verification details.
@@ -28,7 +28,7 @@ MSYS2 UCRT64, and macOS 15 on Intel and Apple silicon.
 On Debian or Ubuntu, download the `.deb` and install it with:
 
 ```sh
-sudo apt install ./flecha-0.4.1-linux-x86_64.deb
+sudo apt install ./flecha-0.4.2-linux-x86_64.deb
 ```
 
 On other supported Linux systems, use the checksum-verifying fallback
@@ -37,7 +37,7 @@ into `~/.local/bin`:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSLO \
-  https://github.com/segfaultcafe/flecha/releases/download/v0.4.1/install.sh
+  https://github.com/segfaultcafe/flecha/releases/download/v0.4.2/install.sh
 sh install.sh
 ```
 
@@ -47,7 +47,7 @@ The same fallback installer selects the Intel or Apple-silicon archive:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSLO \
-  https://github.com/segfaultcafe/flecha/releases/download/v0.4.1/install.sh
+  https://github.com/segfaultcafe/flecha/releases/download/v0.4.2/install.sh
 sh install.sh
 ```
 
@@ -57,22 +57,22 @@ after the GitHub release completes.
 
 ### Windows
 
-Download and run `flecha-0.4.1-windows-x86_64.exe`, or use the portable bundle
+Download and run `flecha-0.4.2-windows-x86_64.exe`, or use the portable bundle
 through PowerShell:
 
 ```powershell
 Invoke-WebRequest `
-  https://github.com/segfaultcafe/flecha/releases/download/v0.4.1/install.ps1 `
+  https://github.com/segfaultcafe/flecha/releases/download/v0.4.2/install.ps1 `
   -OutFile install.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The v0.4.1 Windows executables and NSIS installer are not Authenticode-signed,
+The v0.4.2 Windows executables and NSIS installer are not Authenticode-signed,
 so SmartScreen may show an unrecognized-app warning and managed systems may
 block them. Verify the downloaded installer before running it:
 
 ```sh
-gh attestation verify flecha-0.4.1-windows-x86_64.exe \
+gh attestation verify flecha-0.4.2-windows-x86_64.exe \
   --repo segfaultcafe/flecha
 ```
 
@@ -89,7 +89,7 @@ channel command. The shell and PowerShell installers above remain the fallback.
 
 ## Verify the installed toolchain
 
-Start a new terminal and confirm that the coordinated tools report 0.4.1:
+Start a new terminal and confirm that the coordinated tools report 0.4.2:
 
 ```sh
 flecha --version
@@ -97,7 +97,7 @@ longbow --version
 command -v flecha-lsp
 ```
 
-The compiler and Longbow report `0.4.1`. The final command locates
+The compiler and Longbow report `0.4.2`. The final command locates
 `flecha-lsp`, which is installed beside the compiler and exercised through its
 stdio protocol during release qualification.
 
@@ -126,7 +126,7 @@ build/flecha build examples/hello.fl -o build/hello
 
 ## Editor support
 
-Install `flecha-language-0.4.1.vsix` from the GitHub release in Visual Studio
+Install `flecha-language-0.4.2.vsix` from the GitHub release in Visual Studio
 Code, or copy the bundled Neovim plugin. Both start the matching `flecha-lsp`
 automatically and provide diagnostics, hover, definition, references,
 completion, rename, and semantic tokens. The extension discovers the compiler
@@ -136,4 +136,4 @@ Follow the [editor installation guide](/docs/reference/editors/) for VSIX
 verification, Neovim paths, overrides, tracing, and project discovery.
 
 Continue to [Learn Flecha](/learn/), browse the [runnable examples](/examples/),
-or review [what changed in 0.4.1](/releases/).
+or review [what changed in 0.4.2](/releases/).

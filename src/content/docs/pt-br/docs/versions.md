@@ -16,9 +16,9 @@ existente, consulta de comportamento histórico e planejamento de migrações. E
 
 ## Versão atual
 
-- **Flecha 0.4.1:** use a [documentação atual](/pt-br/docs/), os
+- **Flecha 0.4.2:** use a [documentação atual](/pt-br/docs/), os
   [tutoriais](/pt-br/learn/) e as
-  [notas da versão — em inglês](/docs/reference/release_0_4_1/).
+  [notas da versão — em inglês](/docs/reference/release_0_4_2/).
 
 ## Versões anteriores
 

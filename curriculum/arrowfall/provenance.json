@@ -1,6 +1,6 @@
 {
   "source": "canonical Arrowfall tutorial tree",
   "commit": "56bb003740c8a7ddc7ab8aa6215609768f49d85e",
-  "flecha": "0.4.1",
-  "release_commit": "a390701c7ecbb800d50683fcbc60de12872856f1"
+  "flecha": "0.4.2",
+  "release_commit": "e03d08f6f7ccdd5371307c1d6e2c82bf8b992db2"
 }
