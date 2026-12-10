@@ -3,6 +3,21 @@ title: Releases
 description: Current Flecha releases and project status.
 ---
 
+## 0.4.2
+
+Released December 10, 2026. Flecha 0.4.2 restores explicit conversion from an
+enum value to its exact declared integer backing type. Both `value.cast<T>` and
+`value as T` are accepted when `T` matches that backing type; conversions to
+other numeric types and integer-to-enum conversions remain rejected.
+
+Diagnostics for missing enum and error variants now also show source-level type
+names instead of leaking internal logical-module prefixes such as `$m2$`. The
+runtime ABI, standard-library API, package format, and supported target matrix
+are unchanged from 0.4.1.
+
+[Download Flecha v0.4.2 on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.2)
+or read the [complete release and upgrade notes](/docs/reference/release_0_4_2/).
+
 ## 0.4.1
 
 Released December 4, 2026. Flecha 0.4.1 is a focused correctness and
@@ -184,8 +199,8 @@ Flecha has not reached a stable language or ABI. Read each release's notes and p
 
 ## Current development
 
-Flecha v0.4.1 is the latest tagged release. The `master` branch may contain
+Flecha v0.4.2 is the latest tagged release. The `master` branch may contain
 changes intended for a future release; use the tag when you need the documented
-0.4.1 toolchain.
+0.4.2 toolchain.
 
-Read the [v0.4.1 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.1), the [complete release and upgrade notes](/docs/reference/release_0_4_1/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).
+Read the [v0.4.2 release on GitHub](https://github.com/segfaultcafe/flecha/releases/tag/v0.4.2), the [complete release and upgrade notes](/docs/reference/release_0_4_2/), or the [current changelog on GitHub](https://github.com/segfaultcafe/flecha/blob/master/CHANGELOG.md).

@@ -3,6 +3,21 @@ title: "Changelog and release history"
 description: "Current Flecha development changes and the complete tagged release history."
 editUrl: https://github.com/segfaultcafe/flecha/edit/master/CHANGELOG.md
 ---
+## 0.4.2 - 2026-12-10
+
+Flecha 0.4.2 is a focused compiler-correctness patch for the 0.4 toolchain. It
+preserves the runtime ABI, standard-library API, package format, and supported
+target matrix. See the [release and upgrade notes](/docs/reference/release_0_4_2/) for
+installation and compatibility details.
+
+### Fixed
+
+- Explicit enum-to-backing conversions accept both `value.cast<T>` and
+  `value as T` when `T` is exactly the enum's declared integer backing type.
+  Casts to other numeric types and integer-to-enum casts remain rejected.
+- Missing enum and error variant diagnostics show source-level type names
+  instead of internal logical-module prefixes.
+
 ## 0.4.1 - 2026-12-04
 
 Flecha 0.4.1 is a focused correctness and release-tooling patch for the 0.4

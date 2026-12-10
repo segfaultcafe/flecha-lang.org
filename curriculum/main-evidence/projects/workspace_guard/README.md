@@ -1,6 +1,6 @@
 # Workspace Guard
 
-`workspace_guard` is Flecha 0.4.1's command-line north-star example. It creates
+`workspace_guard` is Flecha 0.4.2's command-line north-star example. It creates
 portable SHA-256 manifests for directory trees, verifies a tree against an
 existing manifest, compares manifests, and runs a child process only after a
 successful verification.
